@@ -28,6 +28,8 @@ Situs www.lpkfujisaki.com yang tercantum di profil lembaga saat ini tidak aktif.
 
 Produk ini akan menjadi situs resmi di domain www.lpkfujisaki.com. Domainnya diurus di tiket deploy.
 
+▶ Keputusan 2026-11-30: Situs resmi berada di **lpkfujisaki.my.id**, menggantikan www.lpkfujisaki.com. Alamat utamanya `https://lpkfujisaki.my.id`. Setiap akses ke `www.lpkfujisaki.my.id`, dan setiap akses lewat `http://`, dialihkan permanen ke alamat utama dengan path yang sama. Contoh: `http://www.lpkfujisaki.my.id/program` → `https://lpkfujisaki.my.id/program`.
+
 ### 1.3 Yang sengaja tidak dibangun
 
 - Versi bahasa Jepang atau Inggris. Versi Jepang untuk halaman profil direncanakan sesudah milestone M3.
@@ -275,6 +277,8 @@ Setelah membuat akun, sistem mengirim email berisi tautan verifikasi yang berlak
 Pemilik akun yang belum memverifikasi email tetap bisa masuk dan menyusun draf formulir pendaftaran, tetapi belum bisa mengirimnya (§6.2).
 
 ▶ Keputusan 2026-10-24: Semua email sistem dikirim atas nama "LPKS Fujisaki Gakuin Center" dari alamat no-reply di domain lembaga, misalnya "LPKS Fujisaki Gakuin Center <no-reply@lpkfujisaki.com>". Alamat sebenarnya diisi saat menyiapkan server (T19).
+
+▶ Keputusan 2026-11-30: Alamat pengirimnya "LPKS Fujisaki Gakuin Center <no-reply@lpkfujisaki.my.id>". Domain itu diberi catatan SPF dan DKIM dari penyedia SMTP, supaya email tidak mudah masuk spam.
 
 ### 5.4 Lupa kata sandi
 
@@ -732,6 +736,8 @@ Pemilik akun yang meminta salinan seluruh data pribadinya dilayani pegawai di lu
 Database dicadangkan sekali sehari di server. Setiap cadangan disimpan **14 hari**, lalu dihapus otomatis. Karena itu, data yang dihapus dari sistem (§12.4, §12.5) paling lama masih ada di cadangan selama 14 hari.
 
 Contoh: cadangan dibuat 01-11-2026 pukul 02.00 WIB. Cadangan itu masih ada pada 14-11-2026, dan dihapus pada 15-11-2026.
+
+▶ Keputusan 2026-11-30: Jadwal cadangan dan tanggal di nama berkas cadangan memakai WIB (Asia/Jakarta), bukan jam server. Server memakai zona waktu lain, jadi pengaturan WIB ini wajib. Cadangan dibuat setiap hari pukul 02.00 WIB.
 
 Cara membuat dan memulihkan cadangan dicatat di `docs/DEPLOY.md`.
 

@@ -210,7 +210,8 @@ export const statistikLembagaBidangKerja = pgTable(
 );
 
 // Kontak lembaga yang dikelola Admin (PRD §3.5). Hanya ada satu kontak lembaga, jadi tabelnya satu baris (id 1).
-// Isi awalnya diisi oleh migrasi data drizzle/0007_isi_awal_kontak.sql.
+// Isi awalnya diisi oleh migrasi data drizzle/0007_isi_awal_kontak.sql, dan contoh email kantornya diganti ke domain
+// lpkfujisaki.my.id oleh drizzle/0013_contoh_email_kontak.sql.
 
 /**
  * Alamat, nomor WhatsApp kantor, email kantor, dan tautan lokasi peta. Nomor WhatsApp disimpan dalam bentuk

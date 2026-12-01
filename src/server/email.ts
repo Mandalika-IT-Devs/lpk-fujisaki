@@ -14,7 +14,7 @@ const kosongJadiTiada = (nilai: unknown) =>
   typeof nilai === "string" && nilai.trim() === "" ? undefined : nilai;
 
 const PESAN_PENGIRIM =
-  'EMAIL_PENGIRIM belum diisi, jadi email tidak bisa dikirim. Isi dengan alamat pengirim, misalnya "LPKS Fujisaki Gakuin Center <no-reply@lpkfujisaki.com>", di .env, lalu mulai ulang aplikasi.';
+  'EMAIL_PENGIRIM belum diisi, jadi email tidak bisa dikirim. Isi dengan alamat pengirim, misalnya "LPKS Fujisaki Gakuin Center <no-reply@lpkfujisaki.my.id>", di .env, lalu mulai ulang aplikasi.';
 const PESAN_HOST =
   "SMTP_HOST belum diisi, jadi email tidak bisa dikirim. Isi dengan alamat server SMTP (untuk Mailpit lokal: localhost) di .env, lalu mulai ulang aplikasi.";
 const PESAN_PORT =

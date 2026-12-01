@@ -26,7 +26,7 @@ const PESAN_ALAMAT =
 const PESAN_NOMOR_WHATSAPP =
   "Nomor WhatsApp kantor belum benar. Isi nomor HP Indonesia 10 sampai 13 digit yang diawali 08 atau +62 8, misalnya 0812-3456-7890. Nomor luar negeri dan nomor telepon rumah tidak diterima.";
 const PESAN_EMAIL =
-  "Email kantor belum benar. Isi alamat email lengkap, misalnya info@lpkfujisaki.com.";
+  "Email kantor belum benar. Isi alamat email lengkap, misalnya info@lpkfujisaki.my.id.";
 const PESAN_TAUTAN_PETA =
   "Tautan lokasi peta belum benar. Salin tautan lengkap dari aplikasi peta, yang diawali https://, atau kosongkan isian ini.";
 

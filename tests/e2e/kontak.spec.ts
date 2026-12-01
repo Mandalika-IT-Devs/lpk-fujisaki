@@ -3,7 +3,7 @@ import { ADMIN, masukKePanel, STAF } from "./pegawai-uji";
 
 // Kontak lembaga dan tombol WhatsApp (PRD §3.5, §5.2, ▶ Keputusan OD-09, issue T08, UAT-C5).
 // Isi awal adalah nilai contoh OD-05 [CONTOH]: alamat "Desa Kesugihan, Kab. Cilacap, Jawa Tengah [CONTOH]",
-// WhatsApp 6280000000000, dan email info@lpkfujisaki.com. OD-05 belum punya nilai contoh untuk titik peta.
+// WhatsApp 6280000000000, dan email info@lpkfujisaki.my.id. OD-05 belum punya nilai contoh untuk titik peta.
 // Nomor 0812-3456-7890 → 6281234567890 dari issue T08 dan tests/golden/nomor-whatsapp.json.
 //
 // Berkas ini berjalan di project Playwright "kontak" sesudah semua berkas test lain (playwright.config.ts), karena
@@ -21,7 +21,7 @@ type IsianKontakUji = {
 const ISI_AWAL: IsianKontakUji = {
   alamat: "Desa Kesugihan, Kab. Cilacap, Jawa Tengah [CONTOH]",
   nomorWhatsApp: "6280000000000",
-  email: "info@lpkfujisaki.com",
+  email: "info@lpkfujisaki.my.id",
   tautanPeta: "",
 };
 
@@ -144,8 +144,8 @@ test("halaman Kontak menampilkan alamat, nomor WhatsApp, email, dan lokasi peta 
     isi.getByRole("link", { name: "Chat WhatsApp" }),
   ).toHaveAttribute("href", "https://wa.me/6280000000000");
   await expect(
-    isi.getByRole("link", { name: "info@lpkfujisaki.com" }),
-  ).toHaveAttribute("href", "mailto:info@lpkfujisaki.com");
+    isi.getByRole("link", { name: "info@lpkfujisaki.my.id" }),
+  ).toHaveAttribute("href", "mailto:info@lpkfujisaki.my.id");
   // OD-05 belum punya nilai contoh untuk titik peta.
   await expect(isi.getByRole("link", { name: "Lihat di peta" })).toHaveCount(0);
   await expect(isi).toContainText("Lokasi peta menyusul.");
@@ -275,7 +275,7 @@ test("alamat kosong, email yang tidak sah, dan tautan peta yang tidak sah ditola
     ],
     [
       { email: "info-lpkfujisaki" },
-      "Email kantor belum benar. Isi alamat email lengkap, misalnya info@lpkfujisaki.com.",
+      "Email kantor belum benar. Isi alamat email lengkap, misalnya info@lpkfujisaki.my.id.",
     ],
     [
       { tautanPeta: "peta kesugihan" },

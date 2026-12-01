@@ -52,4 +52,15 @@ describe("kirimEmail", () => {
       kirimEmail({ kepada: "staf@contoh.test", subjek: "Uji", teks: "Uji" }),
     ).rejects.toThrow(/SMTP_HOST belum diisi.*\.env/);
   });
+
+  it("menolak mengirim bila EMAIL_PENGIRIM kosong, dengan contoh alamat pengirim di domain lembaga (PRD §5.3 ▶ Keputusan 2026-11-30)", async () => {
+    vi.stubEnv("EMAIL_KOTAK_KELUAR", kotakKeluar);
+    vi.stubEnv("EMAIL_PENGIRIM", "");
+
+    await expect(
+      kirimEmail({ kepada: "staf@contoh.test", subjek: "Uji", teks: "Uji" }),
+    ).rejects.toThrow(
+      'EMAIL_PENGIRIM belum diisi, jadi email tidak bisa dikirim. Isi dengan alamat pengirim, misalnya "LPKS Fujisaki Gakuin Center <no-reply@lpkfujisaki.my.id>", di .env, lalu mulai ulang aplikasi.',
+    );
+  });
 });

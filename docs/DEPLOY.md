@@ -102,7 +102,7 @@ Workflow Deploy yang berjalan otomatis sebelum langkah 3–5 di bawah selesai ak
    ssh -i <berkas kunci deploy> deploy@lpkfujisaki.my.id
    ```
 
-2. Pastikan keempat perintah ini menampilkan versi, dan perintah terakhir menampilkan `proxy`:
+2. Pastikan empat perintah pertama di bawah ini menampilkan versi, dan perintah kelima menampilkan `proxy`:
 
    ```bash
    docker compose version

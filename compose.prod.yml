@@ -1,0 +1,94 @@
+# Situs dan sistem pendaftaran di server produksi (ADR-0001): satu VPS, dijalankan deploy/deploy.sh.
+# Runbook: docs/DEPLOY.md.
+#
+# Pengaturan dan rahasia produksi dibaca dari berkas env di server, di luar repo (bawaannya
+# /opt/lpk-fujisaki/produksi.env). deploy/deploy.sh memberikan berkas itu ke Docker Compose, sehingga nilainya
+# juga dipakai untuk mengisi ${...} di bawah.
+#
+# Data yang harus bertahan antar-deploy ada di volume bernama: database (postgres-data), foto galeri
+# (foto-galeri), dan cadangan harian (cadangan). Deploy tidak pernah menghapus volume.
+#
+# Proxy HTTPS bukan bagian dari berkas ini. Caddy bersama di server (/opt/caddy-bersama, docs/DEPLOY.md) memegang
+# port 80 dan 443 untuk semua proyek di server, dan meneruskan permintaan ke layanan app lewat jaringan Docker
+# `proxy` (deploy/situs.caddy). Tidak ada layanan di berkas ini yang membuka port ke luar server.
+name: lpk-fujisaki
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: ${BERKAS_ENV:-/opt/lpk-fujisaki/produksi.env}
+    environment:
+      DATABASE_URL: postgres://app:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD belum diisi di berkas env produksi (docs/DEPLOY.md)}@postgres:5432/app
+      FOLDER_FOTO_GALERI: /data/foto-galeri
+    volumes:
+      - foto-galeri:/data/foto-galeri
+    # Jaringan default untuk ke postgres, dan jaringan proxy supaya Caddy bersama bisa menjangkau app.
+    networks:
+      default:
+      proxy:
+        aliases: [lpk-fujisaki-app]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # Sehat bila Beranda, yang membaca program dan statistik lembaga dari database, terbuka.
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+
+  postgres:
+    image: postgres:17-trixie
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD belum diisi di berkas env produksi (docs/DEPLOY.md)}
+      POSTGRES_DB: app
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+      start_interval: 2s
+
+  # Cadangan harian database (pg_dump) pukul 02.00 WIB, disimpan 14 hari di volume cadangan (PRD §12.7,
+  # deploy/cadangan.sh).
+  cadangan:
+    image: postgres:17-trixie
+    restart: unless-stopped
+    init: true
+    command: ["bash", "/deploy/cadangan.sh"]
+    environment:
+      PGHOST: postgres
+      PGUSER: app
+      PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD belum diisi di berkas env produksi (docs/DEPLOY.md)}
+      PGDATABASE: app
+      # Jadwal dan tanggal di nama berkas cadangan memakai WIB, bukan jam server (PRD §12.7, keputusan 2026-11-30).
+      TZ: Asia/Jakarta
+    volumes:
+      - ./deploy:/deploy:ro
+      - cadangan:/cadangan
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres-data:
+  foto-galeri:
+  cadangan:
+
+networks:
+  # Dibuat sekali di server dengan `docker network create proxy` (docs/DEPLOY.md), dipakai bersama proyek lain.
+  proxy:
+    external: true
